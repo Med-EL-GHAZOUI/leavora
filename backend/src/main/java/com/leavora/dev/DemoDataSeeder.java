@@ -43,12 +43,32 @@ class DemoDataSeeder implements ApplicationRunner {
         UUID hr = user(company, "salma@demo.test", "HR", "EMPLOYEE");
         UUID manager = user(company, "karim@demo.test", "MANAGER", "EMPLOYEE");
         UUID employee = user(company, "yasmine@demo.test", "EMPLOYEE");
-        employee(company, hr, department, null, "M001", "Salma", "Idrissi", "Responsable RH");
-        UUID karim = employee(company, manager, department, null, "M002", "Karim", "Alaoui", "Chef d'équipe");
+        UUID salma = employee(company, hr, department, null, "M001", "Salma", "Idrissi", "Responsable RH");
+        UUID karim = employee(company, manager, department, salma, "M002", "Karim", "Alaoui", "Chef d'équipe");
         UUID yasmine = employee(company, employee, department, karim, "M003", "Yasmine", "Benali", "Développeuse");
         UUID annual = insert("INSERT INTO leave_types (company_id, code, name) VALUES (?, 'ANNUAL', 'Congé annuel') RETURNING id", company);
-        jdbc.sql("INSERT INTO leave_balances (company_id, employee_id, leave_type_id, year, acquired) VALUES (?, ?, ?, 2027, 18)")
-                .params(company, yasmine, annual)
+        UUID unpaid = insert("INSERT INTO leave_types (company_id, code, name, deducts_balance) VALUES (?, 'UNPAID', 'Congé sans solde', false) RETURNING id", company);
+        for (UUID type : new UUID[] {annual, unpaid}) {
+            UUID policy = insert("""
+                    INSERT INTO leave_policies (company_id, leave_type_id, name, days_per_month, counting_mode, valid_from)
+                    VALUES (?, ?, 'Permanents', 1.5, 'WORKING', DATE '2026-01-01') RETURNING id""", company, type);
+            for (UUID person : new UUID[] {salma, karim, yasmine}) {
+                jdbc.sql("INSERT INTO leave_policy_assignments (company_id, employee_id, policy_id, date_from) VALUES (?, ?, ?, DATE '2026-01-01')")
+                        .params(company, person, policy)
+                        .update();
+            }
+        }
+        for (UUID person : new UUID[] {salma, karim, yasmine}) {
+            jdbc.sql("INSERT INTO leave_balances (company_id, employee_id, leave_type_id, year, acquired) VALUES (?, ?, ?, 2027, 18)")
+                    .params(company, person, annual)
+                    .update();
+        }
+        UUID circuit = insert("INSERT INTO approval_workflows (company_id, name) VALUES (?, 'Manager puis RH') RETURNING id", company);
+        jdbc.sql("INSERT INTO workflow_steps (company_id, workflow_id, position, approver_kind, delegable) VALUES (?, ?, 1, 'DIRECT_MANAGER', true)")
+                .params(company, circuit)
+                .update();
+        jdbc.sql("INSERT INTO workflow_steps (company_id, workflow_id, position, approver_kind) VALUES (?, ?, 2, 'HR')")
+                .params(company, circuit)
                 .update();
         // Fêtes à date fixe ; les fêtes religieuses sont saisies par les RH chaque année
         for (String day : new String[] {"01-01", "01-11", "01-14", "05-01", "07-30", "08-14", "08-20", "08-21", "10-31", "11-06", "11-18"}) {

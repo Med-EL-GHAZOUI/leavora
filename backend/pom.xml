@@ -11,6 +11,8 @@
   <version>0.1.0</version>
   <properties>
     <java.version>17</java.version>
+    <!-- les tests restent légers : JVM + PostgreSQL embarqué sur un poste chargé -->
+    <argLine>-Xmx384m -XX:+UseSerialGC -XX:TieredStopAtLevel=1</argLine>
     <embedded-postgres-binaries.version>17.12.0</embedded-postgres-binaries.version>
   </properties>
   <dependencyManagement>

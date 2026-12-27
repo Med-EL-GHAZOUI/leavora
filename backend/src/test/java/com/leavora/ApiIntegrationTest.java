@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres;
 import java.io.IOException;
+import java.time.Duration;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,7 +33,7 @@ class ApiIntegrationTest {
 
     private static EmbeddedPostgres start() {
         try {
-            return EmbeddedPostgres.start();
+            return EmbeddedPostgres.builder().setPGStartupWait(Duration.ofSeconds(90)).start();
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }
@@ -107,7 +108,7 @@ class ApiIntegrationTest {
         UUID type = one("SELECT id FROM leave_types WHERE code = 'ANNUAL'");
         UUID policy = jdbc.sql("""
                 INSERT INTO leave_policies (company_id, leave_type_id, name, days_per_month, counting_mode, valid_from)
-                VALUES (?, ?, 'Permanents', 1.5, 'WORKING', DATE '2027-01-01') RETURNING id""")
+                VALUES (?, ?, 'Essai', 1.5, 'WORKING', DATE '2027-01-01') RETURNING id""")
                 .params(company, type).query(UUID.class).single();
         request(company, employee, type, policy, "2027-09-06", "2027-09-08", false, true);
         // l'après-midi du dernier jour reste libre

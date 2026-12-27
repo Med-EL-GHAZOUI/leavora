@@ -8,7 +8,7 @@ Plateforme SaaS multi-entreprises de gestion des congés et des absences (Web et
 |---|---|
 | [Conception](conception/README.md) : cas d'utilisation, classes, MCD/MLD, séquences | fait |
 | [Maquettes](maquettes/) : 14 écrans mobiles et 2 écrans web | fait |
-| [Backend](backend/README.md) Spring Boot + PostgreSQL | socle fait |
+| [Backend](backend/README.md) Spring Boot + PostgreSQL | demandes et validation faites |
 | Web React, Mobile Flutter | à faire |
 
 ## Maquettes

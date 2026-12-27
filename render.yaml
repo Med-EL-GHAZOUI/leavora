@@ -1,0 +1,46 @@
+# Blueprint Render : New > Blueprint, puis choisir ce dépôt
+databases:
+  - name: leavora-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "17"
+    databaseName: leavora
+    user: leavora
+    ipAllowList: []
+services:
+  - type: web
+    name: leavora-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /actuator/health
+    # ne déploie qu'après le succès de la CI
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: leavora-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: leavora-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: leavora-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: leavora-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: leavora-db, property: password }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=65
+      - key: MAIL_HOST
+        sync: false
+      - key: MAIL_PORT
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false

@@ -4,6 +4,16 @@ import { api } from '../api'
 import { useAuth } from '../auth'
 import { ErrorText } from '../ui'
 
+const AuthPhoto = () => (
+  <aside>
+    <img src="/images/connexion.jpg" alt="Une équipe réunie autour d’une table" />
+    <p>
+      <strong>Les congés de toute l’équipe, au même endroit.</strong>
+      <span>Demandes, validations et soldes en quelques clics.</span>
+    </p>
+  </aside>
+)
+
 export const Login = () => {
   const { user, login } = useAuth()
   const passwordChosen = Boolean(useLocation().state?.passwordChosen)
@@ -27,6 +37,7 @@ export const Login = () => {
 
   return (
     <main className="auth">
+      <AuthPhoto />
       <form onSubmit={submit}>
         <img src="/logo.svg" alt="Leavora" width={64} height={64} />
         <h1>Bon retour</h1>
@@ -61,6 +72,7 @@ export const ForgotPassword = () => {
 
   return (
     <main className="auth">
+      <AuthPhoto />
       {token ? <ResetForm key={token} token={token} /> : <ForgotForm />}
     </main>
   )

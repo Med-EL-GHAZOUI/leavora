@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { api, type Approval } from '../api'
 import { dayCount, period } from '../format'
 import { useLoad } from '../useLoad'
-import { Card, Empty, ErrorText, Loaded, Page } from '../ui'
+import { Avatar, Card, Empty, ErrorText, Loaded, Page } from '../ui'
 
 export const Team = () => {
   const approvals = useLoad(api.approvals)
   return (
-    <Page title="Demandes à valider">
+    <Page title="Demandes à valider" subtitle="Les demandes de votre équipe qui attendent votre décision." photo="equipe">
       <Loaded {...approvals}>
         {(list) =>
           list.length === 0 ? (
@@ -40,7 +40,11 @@ const ApprovalCard = ({ approval, onDone }: { approval: Approval; onDone: () => 
   }
 
   return (
-    <Card title={approval.employee}>
+    <Card>
+      <div className="person">
+        <Avatar name={approval.employee} />
+        <h2>{approval.employee}</h2>
+      </div>
       <p>
         <strong>{approval.type}</strong> · {period(approval.startDate, approval.endDate)} · {dayCount(approval.days)}
       </p>

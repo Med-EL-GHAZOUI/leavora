@@ -2,13 +2,13 @@ import { useState } from 'react'
 import { api } from '../api'
 import { longDay } from '../format'
 import { useLoad } from '../useLoad'
-import { Card, Loaded, Page } from '../ui'
+import { Avatar, Card, Loaded, Page } from '../ui'
 
 export const Employees = () => {
   const [page, setPage] = useState(0)
   const employees = useLoad(() => api.employees(page), page)
   return (
-    <Page title="Employés">
+    <Page title="Employés" subtitle="L’annuaire de votre entreprise." photo="equipe">
       <Card>
         <Loaded {...employees}>
           {({ items, total }) => (
@@ -28,7 +28,10 @@ export const Employees = () => {
                       <tr key={e.id}>
                         <td>{e.matricule}</td>
                         <td>
-                          {e.firstName} {e.lastName}
+                          <span className="person">
+                            <Avatar name={`${e.firstName} ${e.lastName}`} />
+                            {e.firstName} {e.lastName}
+                          </span>
                         </td>
                         <td>{e.position ?? '—'}</td>
                         <td>{longDay(e.hireDate)}</td>

@@ -3,14 +3,32 @@ import { Link } from 'react-router-dom'
 import type { LeaveRequest, Status } from './api'
 import { dayCount, period, STATUS } from './format'
 
-export const Page = ({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) => (
+export type Photo = 'accueil' | 'vacances' | 'equipe' | 'connexion'
+
+type PageProps = { title: string; photo: Photo; subtitle?: string; action?: ReactNode; children: ReactNode }
+
+export const Page = ({ title, photo, subtitle, action, children }: PageProps) => (
   <>
-    <header className="page-head">
-      <h1>{title}</h1>
+    <header className="hero">
+      <img src={`/images/${photo}.jpg`} alt="" />
+      <div>
+        <h1>{title}</h1>
+        {subtitle && <p>{subtitle}</p>}
+      </div>
       {action}
     </header>
     {children}
   </>
+)
+
+export const Avatar = ({ name }: { name: string }) => (
+  <span className="avatar" aria-hidden="true">
+    {name
+      .split(' ')
+      .slice(0, 2)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join('')}
+  </span>
 )
 
 export const Card = ({ title, children }: { title?: string; children: ReactNode }) => (

@@ -13,6 +13,8 @@ export const Home = () => {
   return (
     <Page
       title={`Bonjour, ${user?.name}`}
+      subtitle="Planifiez vos congés et suivez vos demandes en un coup d’œil."
+      photo="accueil"
       action={
         <Link className="button primary" to="/nouvelle">
           Nouvelle demande

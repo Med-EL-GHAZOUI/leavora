@@ -9,7 +9,7 @@ const TABS = ['Circuit de validation', 'Types de congé', 'Politiques', 'Jours f
 export const Settings = () => {
   const [tab, setTab] = useState<(typeof TABS)[number]>(TABS[0])
   return (
-    <Page title="Paramètres">
+    <Page title="Paramètres" photo="connexion">
       <div className="tabs" role="group" aria-label="Rubrique">
         {TABS.map((name) => (
           <button key={name} aria-pressed={tab === name} onClick={() => setTab(name)}>

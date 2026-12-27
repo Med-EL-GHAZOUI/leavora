@@ -4,12 +4,12 @@ import { api, type LeaveRequest } from '../api'
 import { useAuth } from '../auth'
 import { monthName, parseDay, toIso, today } from '../format'
 import { useLoad } from '../useLoad'
-import { Card, Empty, Loaded, Page, RequestList } from '../ui'
+import { Avatar, Card, Empty, Loaded, Page, RequestList } from '../ui'
 
 export const Balances = () => {
   const balances = useLoad(api.balances)
   return (
-    <Page title="Mes soldes">
+    <Page title="Mes soldes" subtitle="Ce qu’il vous reste à profiter cette année." photo="accueil">
       <Loaded {...balances}>
         {(list) =>
           list.length === 0 ? (
@@ -56,7 +56,7 @@ export const Calendar = () => {
   const { offset, days } = monthDays(month)
 
   return (
-    <Page title="Calendrier">
+    <Page title="Calendrier" subtitle="Vos absences, mois par mois." photo="vacances">
       <Card>
         <div className="month-head">
           <button onClick={() => setMonth(shift(month, -1))} aria-label="Mois précédent">
@@ -82,11 +82,11 @@ export const Calendar = () => {
                   const weekend = (offset + i) % 7 > 4
                   const tone = request ? (request.status === 'APPROUVEE' ? 'ok' : 'wait') : weekend ? 'muted' : ''
                   return request ? (
-                    <Link key={day} className={tone} to={`/demandes/${request.id}`} title={request.type}>
+                    <Link key={day} className={tone} aria-current={day === today() ? 'date' : undefined} to={`/demandes/${request.id}`} title={request.type}>
                       {i + 1}
                     </Link>
                   ) : (
-                    <span key={day} className={tone}>
+                    <span key={day} className={tone} aria-current={day === today() ? 'date' : undefined}>
                       {i + 1}
                     </span>
                   )
@@ -118,7 +118,7 @@ const moment = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle
 export const Notifications = () => {
   const notifications = useLoad(api.notifications)
   return (
-    <Page title="Notifications">
+    <Page title="Notifications" photo="connexion">
       <Card>
         <Loaded {...notifications}>
           {(list) =>
@@ -156,8 +156,12 @@ const ROLES: Record<string, string> = {
 export const Profile = () => {
   const { user, logout } = useAuth()
   return (
-    <Page title="Mon profil">
+    <Page title="Mon profil" photo="connexion">
       <Card>
+        <div className="person">
+          <Avatar name={user?.name ?? ''} />
+          <strong>{user?.name}</strong>
+        </div>
         <dl>
           <dt>E-mail</dt>
           <dd>{user?.email}</dd>

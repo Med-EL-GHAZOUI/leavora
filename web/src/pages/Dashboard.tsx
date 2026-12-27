@@ -12,6 +12,8 @@ export const Dashboard = () => {
   return (
     <Page
       title="Tableau de bord"
+      subtitle="La vie de vos équipes, en chiffres."
+      photo="equipe"
       action={
         <label className="check">
           Année

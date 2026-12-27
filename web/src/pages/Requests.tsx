@@ -19,6 +19,8 @@ export const Requests = () => {
   return (
     <Page
       title="Mes demandes"
+      subtitle="Suivez l’avancement de chacune de vos demandes."
+      photo="vacances"
       action={
         <Link className="button primary" to="/nouvelle">
           Nouvelle demande
@@ -47,7 +49,7 @@ export const RequestDetail = () => {
   const request = useLoad(() => api.request(id), id)
 
   return (
-    <Page title="Détail de la demande" action={<Link to="/demandes">Mes demandes</Link>}>
+    <Page title="Détail de la demande" photo="vacances" action={<Link to="/demandes">Mes demandes</Link>}>
       {justSent && (
         <p className="success" role="status">
           Demande envoyée. Votre validateur a été notifié.

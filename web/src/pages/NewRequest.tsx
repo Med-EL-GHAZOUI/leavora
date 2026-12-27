@@ -8,7 +8,7 @@ import { Card, ErrorText, Loaded, Page } from '../ui'
 export const NewRequest = () => {
   const types = useLoad(api.leaveTypes)
   return (
-    <Page title="Nouvelle demande">
+    <Page title="Nouvelle demande" subtitle="Choisissez vos dates, les jours décomptés sont calculés pour vous." photo="accueil">
       <Loaded {...types}>{(list) => (list.length ? <RequestForm types={list} /> : <p>Aucun type de congé configuré.</p>)}</Loaded>
     </Page>
   )

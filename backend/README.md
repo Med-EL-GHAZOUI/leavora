@@ -100,7 +100,7 @@ La CI (`.github/workflows/ci.yml`) lance les tests et construit l'image. `render
 - Offre gratuite : l'API s'endort sans trafic (les envois attendent son réveil), les ports SMTP sortants sont bloqués, la base expire après 30 jours et les justificatifs ne sont pas conservés.
 - Sans le profil `dev`, seul le Super Admin est créé.
 
-Les invitations et les réinitialisations passent par e-mail : renseigner `MAIL_*`, et mettre dans `WEB_URL` l'adresse publique du client web, sans barre finale (le lien ouvre sa page `/mot-de-passe`). Sans SMTP, personne ne reçoit son lien.
+Les invitations et les réinitialisations passent par e-mail : renseigner `MAIL_*`, et mettre dans `WEB_URL` l'adresse publique du client web, sans barre finale (le lien ouvre sa page `/mot-de-passe` ; `render.yaml` la renseigne déjà). Sans SMTP, personne ne reçoit son lien.
 
 ## Pas encore fait
 

@@ -90,6 +90,8 @@ Le PDF utilise la police standard : les caractères arabes ne s'affichent pas (l
 
 La CI (`.github/workflows/ci.yml`) lance les tests et construit l'image. `render.yaml` décrit l'API et sa base pour Render (New > Blueprint). Limites de l'offre gratuite : l'API s'endort sans trafic (les envois attendent son réveil), les ports SMTP sortants sont bloqués et la base expire après 30 jours. Sans le profil `dev`, aucun compte n'est créé.
 
+Les invitations et les réinitialisations passent par e-mail : renseigner `MAIL_*`, et mettre dans `WEB_URL` l'adresse publique du client web, sans barre finale (le lien ouvre sa page `/mot-de-passe`). Sans SMTP, personne ne reçoit son lien.
+
 ## Pas encore fait
 
 Contrats, délégations par l'API, relance après `slaDays`, antivirus sur les fichiers, fuseau horaire propre à chaque entreprise (tout est calculé à Casablanca), test de charge.

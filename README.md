@@ -10,7 +10,7 @@ Plateforme SaaS multi-entreprises de gestion des congés et des absences (Web et
 | [Maquettes](maquettes/) : 14 écrans mobiles et 2 écrans web | fait |
 | [Backend](backend/README.md) Spring Boot + PostgreSQL | fait |
 | [Web React](web/README.md) | écrans principaux faits |
-| Mobile Flutter | à faire |
+| [Mobile Flutter](mobile/README.md) | 14 écrans faits |
 
 ## Maquettes
 

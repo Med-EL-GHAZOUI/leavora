@@ -2,16 +2,17 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from './auth'
 
 export const Layout = () => {
-  const { isHr, isValidator } = useAuth()
+  const { user, isHr, isValidator } = useAuth()
+  const managesPeople = isHr || Boolean(user?.roles.includes('MANAGER'))
   const links = [
     { to: '/', label: 'Accueil', show: true },
     { to: '/demandes', label: 'Demandes', show: true },
     { to: '/calendrier', label: 'Calendrier', show: true },
     { to: '/soldes', label: 'Soldes', show: true },
     { to: '/equipe', label: 'Validations', show: isValidator },
-    { to: '/rh', label: 'Tableau de bord RH', show: isHr },
+    { to: '/tableau-de-bord', label: 'Tableau de bord', show: managesPeople },
     { to: '/rh/employes', label: 'Employés', show: isHr },
-    { to: '/rh/circuits', label: 'Circuits', show: isHr },
+    { to: '/parametres', label: 'Paramètres', show: isHr },
     { to: '/notifications', label: 'Notifications', show: true },
     { to: '/profil', label: 'Profil', show: true },
   ]
@@ -25,7 +26,7 @@ export const Layout = () => {
         {links
           .filter((link) => link.show)
           .map((link) => (
-            <NavLink key={link.to} to={link.to} end={link.to === '/' || link.to === '/rh'}>
+            <NavLink key={link.to} to={link.to} end={link.to === '/'}>
               {link.label}
             </NavLink>
           ))}

@@ -29,6 +29,45 @@ export type Notification = { id: string; type: string; requestId: string | null;
 export type Employee = { id: string; matricule: string; firstName: string; lastName: string; position: string | null; hireDate: string }
 export type EmployeePage = { items: Employee[]; total: number }
 
+export type Absence = { employee: string; type: string; startDate: string; endDate: string; days: number; status: Status }
+export type Total = { name: string; days: number }
+export type DashboardData = {
+  scope: 'COMPANY' | 'TEAM'
+  year: number
+  headcount: number
+  pendingRequests: number
+  approvedDays: number
+  absentToday: Absence[]
+  upcoming: Absence[]
+  byDepartment: Total[]
+  byType: Total[]
+  byMonth: { month: number; days: number }[]
+}
+export type LeaveTypeConfig = LeaveType & { deductsBalance: boolean; requiresAttachment: boolean; active: boolean }
+export type Policy = {
+  id: string
+  leaveTypeId: string
+  name: string
+  version: number
+  daysPerMonth: number
+  maxCarryOver: number
+  countingMode: 'WORKING' | 'CALENDAR'
+  validFrom: string
+}
+export type Holiday = { id: string; date: string; label: string }
+export type Department = { id: string; name: string; headEmployeeId: string | null; minPresent: number; active: boolean }
+export type WorkflowStep = {
+  position?: number
+  approverKind: 'DIRECT_MANAGER' | 'UPPER_MANAGER' | 'HR' | 'USER'
+  approverUserId: string | null
+  delegable: boolean
+  slaDays: number | null
+  minDays: number
+  refusalCommentRequired: boolean
+}
+export type Workflow = { id: string; name: string; version: number; steps: WorkflowStep[] }
+export type User = { id: string; email: string; active: boolean; employeeId: string | null }
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -73,7 +112,7 @@ const call = async <T>(path: string, body?: unknown, method = body === undefined
   }
   if (!response.ok) {
     if (response.status === 401 && token) onExpired()
-    const detail = await response.json().then((e) => e?.message as string | undefined, () => undefined)
+    const detail = await response.json().then((e) => (e?.detail ?? e?.message) as string | undefined, () => undefined)
     throw new ApiError(response.status, detail || (MESSAGES[response.status] ?? 'Le serveur ne répond pas. Réessayez.'))
   }
   const text = await response.text()
@@ -94,4 +133,22 @@ export const api = {
     call<void>(`/approvals/${encodeURIComponent(id)}/${decision}`, { comment: comment ?? null }),
   notifications: () => call<Notification[]>('/notifications'),
   employees: (page: number) => call<EmployeePage>(`/employees?page=${page}&size=20`),
+  dashboard: (year: number) => call<DashboardData>(`/dashboard?year=${year}`),
+  users: () => call<User[]>('/users'),
+  workflow: () => call<Workflow>('/workflows/active'),
+  saveWorkflow: (name: string, steps: WorkflowStep[]) => call<Workflow>('/workflows', { name, steps }),
+  typeSettings: () => call<LeaveTypeConfig[]>('/settings/leave-types'),
+  createType: (type: Omit<LeaveTypeConfig, 'id' | 'active'>) => call<LeaveTypeConfig>('/leave-types', type),
+  updateType: (id: string, type: { name: string; requiresAttachment: boolean; active: boolean }) =>
+    call<LeaveTypeConfig>(`/leave-types/${encodeURIComponent(id)}`, type, 'PUT'),
+  policies: () => call<Policy[]>('/leave-policies'),
+  createPolicy: (policy: Omit<Policy, 'id' | 'version'>) => call<Policy>('/leave-policies', policy),
+  holidays: (year: number) => call<Holiday[]>(`/holidays?year=${year}`),
+  createHoliday: (holiday: Omit<Holiday, 'id'>) => call<Holiday>('/holidays', holiday),
+  deleteHoliday: (id: string) => call<void>(`/holidays/${encodeURIComponent(id)}`, undefined, 'DELETE'),
+  departments: () => call<Department[]>('/departments'),
+  createDepartment: (department: Omit<Department, 'id' | 'active'>) => call<Department>('/departments', department),
+  updateDepartment: (id: string, department: Omit<Department, 'id' | 'active'>) =>
+    call<Department>(`/departments/${encodeURIComponent(id)}`, department, 'PUT'),
+  deactivateDepartment: (id: string) => call<void>(`/departments/${encodeURIComponent(id)}`, undefined, 'DELETE'),
 }

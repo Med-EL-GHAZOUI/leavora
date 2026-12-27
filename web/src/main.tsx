@@ -4,11 +4,13 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { AuthProvider, useAuth } from './auth'
 import { Layout } from './Layout'
 import { Home } from './pages/Home'
-import { Dashboard, Employees, Workflows } from './pages/Hr'
+import { Dashboard } from './pages/Dashboard'
+import { Employees } from './pages/Hr'
 import { ForgotPassword, Login } from './pages/Login'
 import { NewRequest } from './pages/NewRequest'
 import { Balances, Calendar, Notifications, Profile } from './pages/Personal'
 import { RequestDetail, Requests } from './pages/Requests'
+import { Settings } from './pages/Settings'
 import { Team } from './pages/Team'
 import './styles.css'
 
@@ -30,9 +32,9 @@ const App = () => (
       <Route path="notifications" element={<Notifications />} />
       <Route path="profil" element={<Profile />} />
       <Route path="equipe" element={<Team />} />
-      <Route path="rh" element={<HrOnly><Dashboard /></HrOnly>} />
+      <Route path="tableau-de-bord" element={<Dashboard />} />
       <Route path="rh/employes" element={<HrOnly><Employees /></HrOnly>} />
-      <Route path="rh/circuits" element={<HrOnly><Workflows /></HrOnly>} />
+      <Route path="parametres" element={<HrOnly><Settings /></HrOnly>} />
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes>

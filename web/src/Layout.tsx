@@ -1,9 +1,15 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from './auth'
 
+const Icon = ({ path }: { path: string }) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={path} />
+  </svg>
+)
+
 export const Layout = () => {
-  const { user, isHr, isValidator } = useAuth()
+  const { user, isHr, isValidator, logout } = useAuth()
   const managesPeople = isHr || Boolean(user?.roles.includes('MANAGER'))
   const { pathname } = useLocation()
   const menu = useRef<HTMLDivElement>(null)
@@ -35,7 +41,6 @@ export const Layout = () => {
     { to: '/rh/employes', label: 'Employés', show: isHr },
     { to: '/parametres', label: 'Paramètres', show: isHr },
     { to: '/notifications', label: 'Notifications', show: true },
-    { to: '/profil', label: 'Profil', show: true },
   ]
   return (
     <div className="shell">
@@ -55,6 +60,20 @@ export const Layout = () => {
                 {link.label}
               </NavLink>
             ))}
+        </div>
+        <div className="account">
+          <Link className="new-request" to="/nouvelle" title="Nouvelle demande" aria-label="Nouvelle demande">
+            <Icon path="M12 5v14M5 12h14" />
+            <span>Nouvelle demande</span>
+          </Link>
+          <NavLink className="me" to="/profil" title={`Mon profil (${user?.email})`} aria-label="Mon profil">
+            <b aria-hidden="true">{user?.name.charAt(0)}</b>
+            <span>{user?.name}</span>
+          </NavLink>
+          <button className="logout" onClick={logout} title="Se déconnecter" aria-label="Se déconnecter">
+            <Icon path="M9 4H5v16h4M16 8l4 4-4 4M20 12H9" />
+            <span>Déconnexion</span>
+          </button>
         </div>
       </nav>
       <main key={pathname}>

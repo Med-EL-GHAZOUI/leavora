@@ -26,6 +26,16 @@ nav a { position: relative; white-space: nowrap; color: #c9d3ea; padding: 10px 1
 nav a:hover { color: #fff; background: rgb(255 255 255 / 0.07); }
 nav a.active { color: #fff; }
 .pill { position: absolute; top: 3px; left: 0; height: calc(100% - 6px); border-radius: 12px; background: rgb(255 255 255 / 0.14); box-shadow: inset 0 -3px var(--blue); pointer-events: none; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.account { display: flex; align-items: center; gap: 8px; }
+.account span { white-space: nowrap; }
+nav .new-request, nav .me, .logout { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; }
+nav .new-request { color: var(--navy); background: var(--blue); }
+nav .new-request:hover { color: var(--navy); background: #5cc1ea; }
+nav .me { padding: 0 8px; }
+nav .me.active { background: rgb(255 255 255 / 0.14); }
+.me b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--navy); }
+.logout { padding: 0 12px; border-radius: 12px; border-color: rgb(255 255 255 / 0.25); background: transparent; color: #ffc2cb; transition: background-color 0.2s, color 0.2s; }
+.logout:hover { background: #a3142b; border-color: #a3142b; color: #fff; }
 main { width: 100%; max-width: 1040px; margin: 0 auto; padding: 28px; min-width: 0; display: flex; flex-direction: column; gap: 16px; animation: fade-up 0.25s ease-out; }
 @keyframes drop-in { from { transform: translateY(-100%); } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
@@ -100,8 +110,15 @@ th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); }
 .auth > * { display: flex; flex-direction: column; gap: 14px; }
 .auth img { align-self: flex-start; }
 
+/* Menu : quand la place manque, les actions de droite ne gardent que leur icône. */
+@media (max-width: 1360px) {
+  .account span { display: none; }
+}
+
 @media (max-width: 760px) {
-  nav { padding: 8px; gap: 8px; }
+  nav { padding: 8px; gap: 8px; flex-wrap: wrap; }
+  .account { margin-left: auto; }
+  .links { order: 1; flex-basis: 100%; }
   .brand { font-size: 0; gap: 0; }
   .links { scrollbar-width: none; }
   nav a { font-size: 13px; }
@@ -109,5 +126,5 @@ th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) {
   nav, main { animation: none; }
-  nav a, .pill { transition: none; }
+  nav a, .pill, .logout { transition: none; }
 }

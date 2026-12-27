@@ -7,6 +7,7 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -25,9 +26,11 @@ class LeaveRequestService {
     private final WorkflowEngine workflow;
     private final Journal journal;
     private final Clock clock;
+    private final AttachmentService attachments;
 
     LeaveRequestService(JdbcClient jdbc, LeavePolicies policies, WorkingDayCalculator calculator,
-                        BalanceService balances, WorkflowEngine workflow, Journal journal, Clock clock) {
+                        BalanceService balances, WorkflowEngine workflow, Journal journal, Clock clock,
+                        AttachmentService attachments) {
         this.jdbc = jdbc;
         this.policies = policies;
         this.calculator = calculator;
@@ -35,10 +38,11 @@ class LeaveRequestService {
         this.workflow = workflow;
         this.journal = journal;
         this.clock = clock;
+        this.attachments = attachments;
     }
 
     record Command(UUID leaveTypeId, LocalDate startDate, LocalDate endDate, boolean startHalfDay,
-                   boolean endHalfDay, String reason) {
+                   boolean endHalfDay, String reason, Set<UUID> attachmentIds) {
     }
 
     record LeaveRequestView(UUID id, String type, LocalDate startDate, LocalDate endDate, boolean startHalfDay,
@@ -76,8 +80,8 @@ class LeaveRequestService {
                 .orElseThrow(() -> unprocessable("Aucune fiche employé active"));
         var policy = policies.applicable(company, user, command.leaveTypeId(), command.startDate())
                 .orElseThrow(() -> unprocessable("Aucune politique de congé pour ce type"));
-        if (policy.requiresAttachment()) {
-            throw unprocessable("Ce type exige un justificatif : l'envoi de fichiers n'est pas encore disponible");
+        if (policy.requiresAttachment() && command.attachmentIds().isEmpty()) {
+            throw unprocessable("Ce type exige un justificatif");
         }
         BigDecimal days = days(company, command, policy.countingMode());
         if (days.signum() <= 0) {
@@ -99,6 +103,7 @@ class LeaveRequestService {
             }
             throw e;
         }
+        attachments.attach(employee, id, command.attachmentIds());
         balances.reserve(new BalanceService.Movement(company, id, employee, command.leaveTypeId(),
                 command.startDate().getYear(), days, policy.deductsBalance(), user));
         workflow.start(company, id, employee, days);

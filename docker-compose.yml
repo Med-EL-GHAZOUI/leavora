@@ -19,6 +19,19 @@ services:
       JWT_SECRET: ${JWT_SECRET:?définir JWT_SECRET dans .env}
       LEAVORA_DEMO_PASSWORD: ${LEAVORA_DEMO_PASSWORD:-}
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+      SUPER_ADMIN_EMAIL: ${SUPER_ADMIN_EMAIL:-}
+      SUPER_ADMIN_PASSWORD: ${SUPER_ADMIN_PASSWORD:-}
+      WEB_URL: ${WEB_URL:-http://localhost:3000}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@leavora.local}
+      # sans valeur : transmises seulement si elles sont définies dans .env
+      SPRING_MAIL_HOST:
+      SPRING_MAIL_PORT:
+      SPRING_MAIL_USERNAME:
+      SPRING_MAIL_PASSWORD:
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH:
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE:
+    volumes:
+      - uploads:/data/uploads
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
@@ -26,3 +39,4 @@ services:
         condition: service_healthy
 volumes:
   db-data:
+  uploads:

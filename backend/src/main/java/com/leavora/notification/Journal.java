@@ -23,10 +23,14 @@ public class Journal {
     }
 
     public void audit(UUID company, UUID actor, String action, UUID requestId) {
+        audit(company, actor, action, "leave_request", requestId);
+    }
+
+    public void audit(UUID company, UUID actor, String action, String entity, UUID entityId) {
         jdbc.sql("""
                         INSERT INTO audit_logs (company_id, actor_user_id, action, entity, entity_id)
-                        VALUES (?, ?, ?, 'leave_request', ?)""")
-                .params(company, actor, action, requestId)
+                        VALUES (?, ?, ?, ?, ?)""")
+                .params(company, actor, action, entity, entityId)
                 .update();
     }
 }

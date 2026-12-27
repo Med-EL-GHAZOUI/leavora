@@ -6,7 +6,8 @@ COPY src src
 RUN mvn -q -B package -DskipTests
 
 FROM eclipse-temurin:17-jre
-RUN useradd --system leavora
+RUN useradd --system leavora && mkdir -p /data/uploads && chown leavora /data/uploads
+ENV UPLOAD_DIR=/data/uploads
 USER leavora
 COPY --from=build /app/target/leavora-api-*.jar /app.jar
 EXPOSE 8080

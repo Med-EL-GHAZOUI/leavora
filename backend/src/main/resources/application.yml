@@ -5,6 +5,13 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/leavora}
     username: ${DB_USER:leavora}
     password: ${DB_PASSWORD:}
+  mvc:
+    problemdetails:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
   jpa:
     open-in-view: false
     hibernate:
@@ -13,7 +20,16 @@ leavora:
   jwt:
     # au moins 32 caractères ; aucune valeur par défaut
     secret: ${JWT_SECRET:}
-    lifetime: 30m
+    lifetime: 15m
+    refresh-lifetime: 30d
+  web-url: ${WEB_URL:http://localhost:3000}
+  mail-from: ${MAIL_FROM:no-reply@leavora.local}
+  upload-dir: ${UPLOAD_DIR:uploads}
+  # acquisition mensuelle et report annuel, chaque nuit
+  accrual-cron: "0 0 2 * * *"
+  super-admin:
+    email: ${SUPER_ADMIN_EMAIL:}
+    password: ${SUPER_ADMIN_PASSWORD:}
   demo-password: ${LEAVORA_DEMO_PASSWORD:}
 springdoc:
   api-docs:

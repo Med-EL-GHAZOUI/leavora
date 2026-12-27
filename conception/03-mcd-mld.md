@@ -122,11 +122,11 @@ erDiagram
 - leave_types(**id**, #company_id, code, name, deducts_balance, requires_attachment, active)
 - leave_policies(**id**, #company_id, #leave_type_id, name, version, days_per_month, max_carry_over, counting_mode, valid_from)
 - leave_policy_assignments(**id**, #company_id, #employee_id, #policy_id, date_from, date_to)
-- leave_balances(**id**, #company_id, #employee_id, #leave_type_id, year, acquired, carried_over, adjusted, taken, pending, lock_version)
+- leave_balances(**id**, #company_id, #employee_id, #leave_type_id, year, acquired, carried_over, adjusted, taken, pending, lock_version, accrued_month, carry_over_done)
 - leave_balance_transactions(**id**, #company_id, #balance_id, #request_id, kind, days, reason, #created_by, created_at)
 - holidays(**id**, #company_id, date, label)
 - leave_requests(**id**, #company_id, #employee_id, #leave_type_id, #policy_id, start_date, end_date, start_half_day, end_half_day, days, reason, status, created_at)
-- attachments(**id**, #company_id, #request_id, file_name, storage_key, mime_type)
+- attachments(**id**, #company_id, #employee_id, #request_id, file_name, storage_key, mime_type, size_bytes, created_at)
 - approval_workflows(**id**, #company_id, name, version, active)
 - workflow_steps(**id**, #company_id, #workflow_id, position, approver_kind, #approver_user_id, delegable, sla_days, min_days, refusal_comment_required)
 - approval_instances(**id**, #company_id, #request_id, #workflow_id, current_step, status)
@@ -134,6 +134,9 @@ erDiagram
 - delegations(**id**, #company_id, #from_employee_id, #to_employee_id, date_from, date_to)
 - notifications(**id**, #company_id, #user_id, type, payload, read_at, created_at)
 - audit_logs(**id**, #company_id, #actor_user_id, action, entity, entity_id, details, created_at)
+- refresh_tokens(**id**, #user_id, family_id, token_hash, expires_at, revoked_at)
+- password_tokens(**token_hash**, #user_id, purpose, expires_at, used_at)
+- login_attempts(**key**, attempts, window_start)
 
 Les abonnements (`subscriptions`) sont reportés à une version ultérieure.
 
@@ -149,7 +152,7 @@ Les abonnements (`subscriptions`) sont reportés à une version ultérieure.
 | `UNIQUE (instance_id, step_position)` sur approval_actions | pas de double validation d'une étape (RG06) |
 | `CHECK (end_date >= start_date)` | dates cohérentes |
 | Contrainte d'exclusion sur un intervalle horodaté (`tsrange`), pour les demandes `EN_ATTENTE` et `APPROUVEE` d'un même employé | pas de chevauchement ; une demi-journée commence ou finit à midi |
-| `lock_version` sur leave_balances | deux demandes simultanées ne dépassent pas le solde |
+| Verrou de ligne (`SELECT ... FOR UPDATE`) sur leave_balances | deux demandes simultanées ne dépassent pas le solde |
 
 `company_id` est nul uniquement pour le compte Super Admin.
 

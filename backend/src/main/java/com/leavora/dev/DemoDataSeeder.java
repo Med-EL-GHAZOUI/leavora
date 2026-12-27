@@ -59,7 +59,7 @@ class DemoDataSeeder implements ApplicationRunner {
             }
         }
         for (UUID person : new UUID[] {salma, karim, yasmine}) {
-            jdbc.sql("INSERT INTO leave_balances (company_id, employee_id, leave_type_id, year, acquired) VALUES (?, ?, ?, 2027, 18)")
+            jdbc.sql("INSERT INTO leave_balances (company_id, employee_id, leave_type_id, year, acquired, accrued_month, carry_over_done) VALUES (?, ?, ?, 2027, 18, 12, true)")
                     .params(company, person, annual)
                     .update();
         }

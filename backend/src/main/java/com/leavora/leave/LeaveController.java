@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -34,14 +35,15 @@ class LeaveController {
     }
 
     record SubmitRequest(@NotNull UUID leaveTypeId, @NotNull LocalDate startDate, @NotNull LocalDate endDate,
-                         boolean startHalfDay, boolean endHalfDay, @Size(max = 1000) String reason) {
+                         boolean startHalfDay, boolean endHalfDay, @Size(max = 1000) String reason,
+                         @Size(max = 5) Set<@NotNull UUID> attachmentIds) {
     }
 
     record LeaveType(UUID id, String code, String name) {
     }
 
-    record Balance(String type, int year, BigDecimal acquired, BigDecimal taken, BigDecimal pending,
-                   BigDecimal available) {
+    record Balance(String type, int year, BigDecimal acquired, BigDecimal carriedOver, BigDecimal adjusted,
+                   BigDecimal taken, BigDecimal pending, BigDecimal available) {
     }
 
     private final JdbcClient jdbc;
@@ -90,7 +92,7 @@ class LeaveController {
                                                 @Valid @RequestBody SubmitRequest body) {
         return requests.submit(Tenant.companyId(jwt), Tenant.userId(jwt), new LeaveRequestService.Command(
                 body.leaveTypeId(), body.startDate(), body.endDate(), body.startHalfDay(), body.endHalfDay(),
-                body.reason()));
+                body.reason(), body.attachmentIds() == null ? Set.of() : body.attachmentIds()));
     }
 
     @GetMapping("/leave-requests")
@@ -113,7 +115,7 @@ class LeaveController {
     @GetMapping("/leave-balances/me")
     List<Balance> myBalances(@AuthenticationPrincipal Jwt jwt) {
         return jdbc.sql("""
-                        SELECT t.name AS type, b.year, b.acquired, b.taken, b.pending,
+                        SELECT t.name AS type, b.year, b.acquired, b.carried_over, b.adjusted, b.taken, b.pending,
                                b.acquired + b.carried_over + b.adjusted - b.taken - b.pending AS available
                         FROM leave_balances b
                         JOIN employees e ON e.id = b.employee_id

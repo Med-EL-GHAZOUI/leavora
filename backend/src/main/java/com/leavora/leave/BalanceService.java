@@ -9,7 +9,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-/** Seul endroit qui modifie les soldes ; chaque opération laisse un mouvement. */
+/** Effets d'une demande sur le solde ; chaque opération laisse un mouvement. */
 @Service
 @Transactional(propagation = Propagation.MANDATORY)
 public class BalanceService {

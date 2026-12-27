@@ -102,7 +102,8 @@ const call = async <T>(path: string, body?: unknown, method = body === undefined
   const token = tokenStore.get()
   const headers: Record<string, string> = {}
   if (body !== undefined) headers['Content-Type'] = 'application/json'
-  if (token) headers.Authorization = `Bearer ${token}`
+  // les routes /auth sont publiques, et un jeton expiré les ferait répondre 401
+  if (token && !path.startsWith('/auth/')) headers.Authorization = `Bearer ${token}`
 
   let response: Response
   try {
@@ -121,6 +122,8 @@ const call = async <T>(path: string, body?: unknown, method = body === undefined
 
 export const api = {
   login: (email: string, password: string) => call<{ accessToken: string }>('/auth/login', { email, password }),
+  forgotPassword: (email: string) => call<void>('/auth/password/forgot', { email }),
+  resetPassword: (token: string, password: string) => call<void>('/auth/password/reset', { token, password }),
   leaveTypes: () => call<LeaveType[]>('/leave-types'),
   balances: () => call<Balance[]>('/leave-balances/me'),
   requests: () => call<LeaveRequest[]>('/leave-requests'),

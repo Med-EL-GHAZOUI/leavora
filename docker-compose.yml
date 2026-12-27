@@ -22,21 +22,28 @@ services:
       SUPER_ADMIN_EMAIL: ${SUPER_ADMIN_EMAIL:-}
       SUPER_ADMIN_PASSWORD: ${SUPER_ADMIN_PASSWORD:-}
       WEB_URL: ${WEB_URL:-http://localhost:3000}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_AUTH: ${MAIL_AUTH:-true}
+      MAIL_STARTTLS: ${MAIL_STARTTLS:-true}
       MAIL_FROM: ${MAIL_FROM:-no-reply@leavora.local}
-      # sans valeur : transmises seulement si elles sont définies dans .env
-      SPRING_MAIL_HOST:
-      SPRING_MAIL_PORT:
-      SPRING_MAIL_USERNAME:
-      SPRING_MAIL_PASSWORD:
-      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH:
-      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE:
+      FIREBASE_CREDENTIALS_FILE: ${FIREBASE_CREDENTIALS_FILE:-}
     volumes:
       - uploads:/data/uploads
+      - ./secrets:/secrets:ro
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:${API_PORT:-8080}:8080"
     depends_on:
       db:
         condition: service_healthy
+  # boîte de réception factice pour essayer les e-mails : docker compose --profile mail up
+  mailpit:
+    image: axllent/mailpit:v1.27
+    profiles: [mail]
+    ports:
+      - "127.0.0.1:8025:8025"
 volumes:
   db-data:
   uploads:

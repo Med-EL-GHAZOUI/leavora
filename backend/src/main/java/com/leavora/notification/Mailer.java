@@ -21,8 +21,9 @@ public class Mailer {
     private final boolean dev;
 
     Mailer(ObjectProvider<JavaMailSender> sender, Environment environment,
-           @Value("${leavora.mail-from}") String from) {
-        this.sender = sender.getIfAvailable();
+           @Value("${spring.mail.host:}") String host, @Value("${leavora.mail.from}") String from) {
+        // Spring crée l'expéditeur même quand MAIL_HOST est vide
+        this.sender = host.isBlank() ? null : sender.getIfAvailable();
         this.from = from;
         this.dev = environment.acceptsProfiles(Profiles.of("dev"));
     }

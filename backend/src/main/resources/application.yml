@@ -2,7 +2,7 @@ spring:
   application:
     name: leavora-api
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/leavora}
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:leavora}}
     username: ${DB_USER:leavora}
     password: ${DB_PASSWORD:}
   mvc:
@@ -12,18 +12,41 @@ spring:
     multipart:
       max-file-size: 5MB
       max-request-size: 6MB
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_AUTH:true}
+      mail.smtp.starttls.enable: ${MAIL_STARTTLS:true}
+      mail.smtp.starttls.required: ${MAIL_STARTTLS:true}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
   jpa:
     open-in-view: false
     hibernate:
       ddl-auto: validate
+server:
+  port: ${PORT:8080}
+management:
+  health:
+    mail:
+      enabled: false
 leavora:
+  mail:
+    from: ${MAIL_FROM:no-reply@leavora.local}
+  firebase:
+    credentials-file: ${FIREBASE_CREDENTIALS_FILE:}
+  notifications:
+    delay: 15s
   jwt:
     # au moins 32 caractères ; aucune valeur par défaut
     secret: ${JWT_SECRET:}
     lifetime: 15m
     refresh-lifetime: 30d
   web-url: ${WEB_URL:http://localhost:3000}
-  mail-from: ${MAIL_FROM:no-reply@leavora.local}
   upload-dir: ${UPLOAD_DIR:uploads}
   # acquisition mensuelle et report annuel, chaque nuit
   accrual-cron: "0 0 2 * * *"

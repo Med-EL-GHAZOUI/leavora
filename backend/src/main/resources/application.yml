@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: leavora-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/leavora}
+    username: ${DB_USER:leavora}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+leavora:
+  jwt:
+    # au moins 32 caractères ; aucune valeur par défaut
+    secret: ${JWT_SECRET:}
+    lifetime: 30m
+  demo-password: ${LEAVORA_DEMO_PASSWORD:}
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: leavora
+      POSTGRES_USER: leavora
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?définir DB_PASSWORD dans .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leavora"]
+      interval: 5s
+      retries: 10
+  api:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/leavora
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?définir JWT_SECRET dans .env}
+      LEAVORA_DEMO_PASSWORD: ${LEAVORA_DEMO_PASSWORD:-}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  db-data:

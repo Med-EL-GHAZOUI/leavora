@@ -1,0 +1,193 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-27T08:00:00Z"
+ },
+ "title": "Leavora — Maquettes mobiles",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Splash.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "01 · Démarrage",
+   "is_interactive": true
+  },
+  "Login.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "02 · Connexion",
+   "is_interactive": true
+  },
+  "MotDePasse.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "03 · Mot de passe oublié",
+   "is_interactive": true
+  },
+  "Main.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "04 · Accueil",
+   "is_interactive": true
+  },
+  "Soldes.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "05 · Mes soldes",
+   "is_interactive": true
+  },
+  "Nouvelle.dc.html": {
+   "x": 0,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "06 · Nouvelle demande",
+   "is_interactive": true
+  },
+  "Confirmation.dc.html": {
+   "x": 470,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "07 · Demande envoyée",
+   "is_interactive": true
+  },
+  "Demandes.dc.html": {
+   "x": 940,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "08 · Mes demandes",
+   "is_interactive": true
+  },
+  "Detail.dc.html": {
+   "x": 1410,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "09 · Détail et validation",
+   "is_interactive": true
+  },
+  "Notifications.dc.html": {
+   "x": 1880,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "10 · Notifications",
+   "is_interactive": true
+  },
+  "Calendrier.dc.html": {
+   "x": 0,
+   "y": 2200,
+   "w": 390,
+   "h": 844,
+   "title": "11 · Calendrier",
+   "is_interactive": true
+  },
+  "Equipe.dc.html": {
+   "x": 470,
+   "y": 2200,
+   "w": 390,
+   "h": 844,
+   "title": "12 · Équipe (manager)",
+   "is_interactive": true
+  },
+  "Refus.dc.html": {
+   "x": 940,
+   "y": 2200,
+   "w": 390,
+   "h": 844,
+   "title": "13 · Refus motivé",
+   "is_interactive": true
+  },
+  "Profil.dc.html": {
+   "x": 1410,
+   "y": 2200,
+   "w": 390,
+   "h": 844,
+   "title": "14 · Profil",
+   "is_interactive": true
+  },
+  "WebRH.dc.html": {
+   "x": 0,
+   "y": 3300,
+   "w": 1280,
+   "h": 800,
+   "title": "15 · Web · Tableau de bord RH",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "WebWorkflow.dc.html": {
+   "x": 1360,
+   "y": 3300,
+   "w": 1280,
+   "h": 800,
+   "title": "16 · Web · Circuit de validation",
+   "is_interactive": true,
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Splash.dc.html",
+  "Login.dc.html",
+  "MotDePasse.dc.html",
+  "Main.dc.html",
+  "Soldes.dc.html",
+  "Nouvelle.dc.html",
+  "Confirmation.dc.html",
+  "Demandes.dc.html",
+  "Detail.dc.html",
+  "Notifications.dc.html",
+  "Calendrier.dc.html",
+  "Equipe.dc.html",
+  "Refus.dc.html",
+  "Profil.dc.html",
+  "WebRH.dc.html",
+  "WebWorkflow.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "Accès et soldes",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "t2": {
+   "x": 0,
+   "y": 860,
+   "text": "Demande et suivi",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "t3": {
+   "x": 0,
+   "y": 1960,
+   "text": "Calendrier, équipe et profil",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "t4": {
+   "x": 0,
+   "y": 3060,
+   "text": "Web · Responsable RH",
+   "kind": "title1",
+   "maxW": 2270
+  }
+ },
+ "designSystems": []
+}

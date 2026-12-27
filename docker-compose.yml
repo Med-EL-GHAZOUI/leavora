@@ -19,10 +19,26 @@ services:
       JWT_SECRET: ${JWT_SECRET:?définir JWT_SECRET dans .env}
       LEAVORA_DEMO_PASSWORD: ${LEAVORA_DEMO_PASSWORD:-}
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_AUTH: ${MAIL_AUTH:-true}
+      MAIL_STARTTLS: ${MAIL_STARTTLS:-true}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@leavora.local}
+      FIREBASE_CREDENTIALS_FILE: ${FIREBASE_CREDENTIALS_FILE:-}
+    volumes:
+      - ./secrets:/secrets:ro
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
       db:
         condition: service_healthy
+  # boîte de réception factice pour essayer les e-mails : docker compose --profile mail up
+  mailpit:
+    image: axllent/mailpit:v1.27
+    profiles: [mail]
+    ports:
+      - "127.0.0.1:8025:8025"
 volumes:
   db-data:

@@ -17,6 +17,12 @@ services:
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /actuator/health
+    # Justificatifs : l'offre gratuite n'a pas de disque, ils sont perdus à chaque redémarrage.
+    # Avant un usage réel, passer « plan » en payant et décommenter :
+    # disk:
+    #   name: leavora-uploads
+    #   mountPath: /data/uploads
+    #   sizeGB: 1
     # ne déploie qu'après le succès de la CI
     autoDeployTrigger: checksPass
     envVars:
@@ -34,6 +40,17 @@ services:
         generateValue: true
       - key: JAVA_TOOL_OPTIONS
         value: -XX:MaxRAMPercentage=65
+      # adresse du client web, utilisée dans les liens d'invitation et de réinitialisation
+      - key: WEB_URL
+        fromService: { name: leavora-web, type: web, envVarKey: RENDER_EXTERNAL_URL }
+      # premier compte plateforme (mot de passe d'au moins 10 caractères), saisi dans Render
+      - key: SUPER_ADMIN_EMAIL
+        sync: false
+      - key: SUPER_ADMIN_PASSWORD
+        sync: false
+      # derrière le proxy de Render : adresse réelle du client pour limiter les tentatives
+      - key: SERVER_FORWARD_HEADERS_STRATEGY
+        value: native
       - key: MAIL_HOST
         sync: false
       - key: MAIL_PORT
@@ -44,3 +61,21 @@ services:
         sync: false
       - key: MAIL_FROM
         sync: false
+
+  # Client web (fichiers statiques). L'API n'autorise pas les autres origines : /api passe par ce domaine.
+  - type: web
+    name: leavora-web
+    runtime: static
+    branch: main
+    rootDir: web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    autoDeployTrigger: checksPass
+    routes:
+      # à corriger si Render donne à l'API une autre adresse (nom déjà pris)
+      - type: rewrite
+        source: /api/*
+        destination: https://leavora-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html

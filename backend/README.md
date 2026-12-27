@@ -88,7 +88,18 @@ Le PDF utilise la police standard : les caractères arabes ne s'affichent pas (l
 
 ## Déploiement
 
-La CI (`.github/workflows/ci.yml`) lance les tests et construit l'image. `render.yaml` décrit l'API et sa base pour Render (New > Blueprint). Limites de l'offre gratuite : l'API s'endort sans trafic (les envois attendent son réveil), les ports SMTP sortants sont bloqués et la base expire après 30 jours. Sans le profil `dev`, aucun compte n'est créé.
+La CI (`.github/workflows/ci.yml`) lance les tests et construit l'image. `render.yaml` décrit la base, l'API et le client web pour Render.
+
+1. New > Blueprint, puis choisir ce dépôt.
+2. Saisir `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD` et les variables `MAIL_*`.
+3. Vérifier que l'adresse de l'API est celle de la règle `/api/*` de `render.yaml`, sinon la corriger.
+4. Essayer une connexion depuis le site web : le relais `/api/*` n'a pas encore été essayé sur Render.
+
+**Avant un usage réel :**
+
+- La page `/mot-de-passe` du web ne sait pas encore lire le lien reçu : une personne invitée ne peut pas choisir son mot de passe depuis le site.
+- Offre gratuite : l'API s'endort sans trafic (les envois attendent son réveil), les ports SMTP sortants sont bloqués, la base expire après 30 jours et les justificatifs ne sont pas conservés.
+- Sans le profil `dev`, seul le Super Admin est créé.
 
 Les invitations et les réinitialisations passent par e-mail : renseigner `MAIL_*`, et mettre dans `WEB_URL` l'adresse publique du client web, sans barre finale (le lien ouvre sa page `/mot-de-passe`). Sans SMTP, personne ne reçoit son lien.
 
